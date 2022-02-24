@@ -1,6 +1,7 @@
 The panel-mipi-dbi Linux display driver works with all displays that use a MIPI DBI compatible controller using the SPI interface.
 
 The driver is currently going through a review process:
+- [[PATCH v5 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220224152708.14459-1-noralf@tronnes.org/T/)
 - [[PATCH v4 0/3] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220218151110.11316-1-noralf@tronnes.org/T/)
 - [[PATCH v3 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220211130434.20732-1-noralf@tronnes.org/T/)
 - [[PATCH v2 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220125175700.37408-1-noralf@tronnes.org/T/)
