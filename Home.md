@@ -1,12 +1,10 @@
-The panel-mipi-dbi Linux display driver works with all displays that use a MIPI DBI compatible controller using the SPI interface.
+The panel-mipi-dbi Linux display driver works with all displays that have a MIPI DBI compatible controller and use the SPI interface.
 
-The driver is currently going through a review process:
-- [[PATCH v6 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220227124713.39766-1-noralf@tronnes.org/T/)
-- [[PATCH v5 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220224152708.14459-1-noralf@tronnes.org/T/)
-- [[PATCH v4 0/3] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220218151110.11316-1-noralf@tronnes.org/T/)
-- [[PATCH v3 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220211130434.20732-1-noralf@tronnes.org/T/)
-- [[PATCH v2 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220125175700.37408-1-noralf@tronnes.org/T/)
-- [[PATCH 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220123172520.48741-1-noralf@tronnes.org/T/)
+- Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://cgit.freedesktop.org/drm/drm-misc/tree/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
+- Kconfig: DRM_PANEL_MIPI_DBI
+- Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
+
+It will be avalable in Linux 5.19.
 
 ### Example configuration for a Sainsmart 1.8 display:
 
@@ -88,3 +86,36 @@ command 0x29
 
 ```
 
+### FBTFT
+
+panel-mipi-dbi can replace the SPI interface support in these drivers:
+```
+$ grep -lr MIPI_DCS drivers/staging/fbtft/ | grep -v "-" | uniq | sort
+drivers/staging/fbtft/fb_hx8340bn.c
+drivers/staging/fbtft/fb_hx8353d.c
+drivers/staging/fbtft/fb_hx8357d.c
+drivers/staging/fbtft/fb_ili9163.c
+drivers/staging/fbtft/fb_ili9340.c
+drivers/staging/fbtft/fb_ili9341.c
+drivers/staging/fbtft/fb_ili9481.c
+drivers/staging/fbtft/fb_ili9486.c
+drivers/staging/fbtft/fb_s6d02a1.c
+drivers/staging/fbtft/fb_st7735r.c
+drivers/staging/fbtft/fb_st7789v.c
+drivers/staging/fbtft/fb_tinylcd.c
+```
+
+Note that the MIPI DBI parallel interface supported by fbtft does not
+yet exist in DRM ([drm_mipi_dbi](https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/drm_mipi_dbi.c)).
+
+
+### History
+
+- [Simplify the use of SPI displays now that fbtft_device is gone](https://github.com/raspberrypi/linux/issues/4659)
+- [Re: [PATCH 0/6] drm/tiny/st7735r: Match up with staging/fbtft driver](https://lore.kernel.org/dri-devel/20211129093946.xhp22mvdut3m67sc@houat/)
+- [[PATCH 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220123172520.48741-1-noralf@tronnes.org/T/)
+- [[PATCH v2 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220125175700.37408-1-noralf@tronnes.org/T/)
+- [[PATCH v3 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220211130434.20732-1-noralf@tronnes.org/T/)
+- [[PATCH v4 0/3] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220218151110.11316-1-noralf@tronnes.org/T/)
+- [[PATCH v5 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220224152708.14459-1-noralf@tronnes.org/T/)
+- [[PATCH v6 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220227124713.39766-1-noralf@tronnes.org/T/)
