@@ -4,7 +4,7 @@ The panel-mipi-dbi Linux display driver works with all displays that have a MIPI
 - Kconfig: DRM_PANEL_MIPI_DBI
 - Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
 
-It will be avalable in Linux 5.19.
+It will be available in Linux 5.19.
 
 ### Example configuration for a Sainsmart 1.8 display:
 
@@ -85,29 +85,6 @@ command 0xe1 0x0f 0x1b 0x0f 0x17 0x33 0x2c 0x29 0x2e 0x30 0x30 0x39 0x3f 0x00 0x
 command 0x29
 
 ```
-
-### FBTFT
-
-panel-mipi-dbi can replace the SPI interface support in these drivers:
-```
-$ grep -lr MIPI_DCS drivers/staging/fbtft/ | grep -v "-" | uniq | sort
-drivers/staging/fbtft/fb_hx8340bn.c
-drivers/staging/fbtft/fb_hx8353d.c
-drivers/staging/fbtft/fb_hx8357d.c
-drivers/staging/fbtft/fb_ili9163.c
-drivers/staging/fbtft/fb_ili9340.c
-drivers/staging/fbtft/fb_ili9341.c
-drivers/staging/fbtft/fb_ili9481.c
-drivers/staging/fbtft/fb_ili9486.c
-drivers/staging/fbtft/fb_s6d02a1.c
-drivers/staging/fbtft/fb_st7735r.c
-drivers/staging/fbtft/fb_st7789v.c
-drivers/staging/fbtft/fb_tinylcd.c
-```
-
-Note that the MIPI DBI parallel interface supported by fbtft does not
-yet exist in DRM ([drm_mipi_dbi](https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/drm_mipi_dbi.c)).
-
 
 ### History
 
