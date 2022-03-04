@@ -124,22 +124,29 @@ SPI trace
 
 Event tracing can be used see what's been written to the controller:
 ```
-# enable (use spi_transfer_stop for rx result)
-$ echo 1 | sudo tee /sys/kernel/debug/tracing/events/spi/spi_transfer_start/enable
+$ sudo apt install trace-cmd
 
-# disable all
-$ echo | sudo tee /sys/kernel/debug/tracing/set_event
+$ sudo trace-cmd start -e spi:spi_transfer_start
+$ sudo trace-cmd show
+<...>
+    kworker/u8:0-1371    [001] .... 56488.437992: spi_transfer_start: spi0.0 6a13c37b len=1 tx=[2a] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.438062: spi_transfer_start: spi0.0 6a13c37b len=4 tx=[00-00-01-3f] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.438137: spi_transfer_start: spi0.0 6a13c37b len=1 tx=[2b] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.438203: spi_transfer_start: spi0.0 6a13c37b len=4 tx=[00-00-00-ef] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.438277: spi_transfer_start: spi0.0 1c3c9519 len=1 tx=[2c] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.438456: spi_transfer_start: spi0.0 2a1b0fd1 len=65532 tx=[...] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.459568: spi_transfer_start: spi0.0 aa8fc3e1 len=65532 tx=[...] rx=[]
+    kworker/u8:0-1371    [001] .... 56488.480712: spi_transfer_start: spi0.0 14c13493 len=22536 tx=[...] rx=[]
+<...>
 
-# start
-$ echo 1 | sudo tee /sys/kernel/debug/tracing/tracing_on
-
-# stop
-$ echo 0 | sudo tee /sys/kernel/debug/tracing/tracing_on
-
-# view
-$ sudo cat /sys/kernel/debug/tracing/trace
-
-# clear
-$ echo | sudo tee /sys/kernel/debug/tracing/trace
-
+# command short list
+$ sudo trace-cmd -h
+  commands:
+     record - record a trace into a trace.dat file
+     start - start tracing without recording into a file
+     stop - stop the kernel from recording trace data
+     show - show the contents of the kernel tracing buffer
+     reset - disable all kernel tracing and clear the trace buffers
+     clear - clear the trace buffers
+     report - read out the trace stored in a trace.dat file
 ```
