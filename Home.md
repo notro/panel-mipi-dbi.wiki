@@ -1,10 +1,10 @@
 The panel-mipi-dbi Linux display driver works with all displays that have a MIPI DBI compatible controller and use the SPI interface.
 
-- Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://cgit.freedesktop.org/drm/drm-misc/tree/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
+- Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
 - Kconfig: DRM_PANEL_MIPI_DBI
-- Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
+- Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
 
-It will be available in Linux 5.19.
+It will be available in Linux 5.18.
 
 ### Example configuration for a Sainsmart 1.8 display:
 
