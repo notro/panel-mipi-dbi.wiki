@@ -23,7 +23,25 @@ Here's a few common commands:
 
 ```
 
-### Example configuration for a Sainsmart 1.8 display:
+# Raspberry Pi
+
+The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/drivers/gpu/drm/tiny/panel-mipi-dbi.c) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
+
+The sainsmart18 DT example below can be replaced using that overlay like this:
+```
+dtoverlay=mipi-dbi-spi,spi0-0,speed=40000000
+dtparam=width=160,height=128,width-mm=35,height-mm=28
+dtparam=reset-gpio=25,dc-gpio=24
+dtparam=write-only
+
+```
+
+The default firmware file for the initialisation commands is ```/lib/firmware/panel.bin```.
+
+If you don't get the expected frames per second: [Pi4 SPI clock running at half speed or is mainline at double speed?](https://github.com/raspberrypi/linux/issues/4929)
+
+
+# Example configuration for a Sainsmart 1.8 display:
 
 Device Tree node:
 ```
@@ -103,7 +121,7 @@ command 0x29
 
 ```
 
-### History
+# History
 
 - [Simplify the use of SPI displays now that fbtft_device is gone](https://github.com/raspberrypi/linux/issues/4659)
 - [Re: [PATCH 0/6] drm/tiny/st7735r: Match up with staging/fbtft driver](https://lore.kernel.org/dri-devel/20211129093946.xhp22mvdut3m67sc@houat/)
