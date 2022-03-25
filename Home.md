@@ -25,7 +25,7 @@ Here's a few common commands:
 
 # Raspberry Pi
 
-The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/drivers/gpu/drm/tiny/panel-mipi-dbi.c) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
+The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/pull/4954) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
 
 The sainsmart18 DT example below can be replaced using that overlay like this:
 ```
