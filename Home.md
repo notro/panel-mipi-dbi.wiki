@@ -6,6 +6,23 @@ The panel-mipi-dbi Linux display driver works with all displays that have a MIPI
 
 It will be available in Linux 5.18.
 
+Displays with MIPI DBI compaptible controllers can be recognised in their use of MIPI DCS commands.
+
+Here's a few common commands:
+```
+# configuration
+0x11 - Exit sleep mode
+0x29 - Set display on
+0x36 - Set address mode: 1 parameter
+0x3A - Set pixel format: 1 parameter
+
+# set window for pixel buffer transfer
+0x2A - Set column address (y): 4 parameters
+0x2B - Set row address (x): 4 parameters
+0x2C - Set memory start
+
+```
+
 ### Example configuration for a Sainsmart 1.8 display:
 
 Device Tree node:
