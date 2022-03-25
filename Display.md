@@ -1,0 +1,39 @@
+List of displays and their initialisations.
+
+Please keep the list sorted alphabetically.
+
+# Sainsmart 1.8" TFT LCD Screen
+
+Product: https://www.sainsmart.com/products/1-8-tft-spi-lcd-screen-with-microsd-socket (Discontinued)
+
+Commands (taken from [fb_st7735r](https://elixir.bootlin.com/linux/latest/source/drivers/staging/fbtft/fb_st7735r.c)):
+```
+# Sainsmart 1.8" TFT LCD Screen
+# width=160,height=128,width-mm=35,height-mm=28
+
+command 0x11 # exit sleep mode
+delay 120
+
+command 0xB1 0x01 0x2C 0x2D # FRMCTR1
+command 0xB4 0x07           # INVCTR
+command 0xC0 0xA2 0x02 0x84 # PWCTR1
+command 0xC1 0xC5           # PWCTR2
+command 0xC2 0x0A 0x00      # PWCTR3
+command 0xC5 0x0E           # VMCTR1
+
+command 0x3A 0x05 # pixel format RGB565
+
+# Command 36h sets the read order from frame memory to the display panel
+# Remember to swap width/height on 90/270 rotations
+command 0x36 0xA0 # rotation 0
+#command 0x36 0xC0 # rotation 90
+#command 0x36 0x60 # rotation 180
+#command 0x36 0x00 # rotation 270
+
+# gamma
+command 0xE0 0x0F 0x1A 0x0F 0x18 0x2F 0x28 0x20 0x22 0x1F 0x1B 0x23 0x37 0x00 0x07 0x02 0x10
+command 0xE1 0x0F 0x1B 0x0F 0x17 0x33 0x2C 0x29 0x2E 0x30 0x30 0x39 0x3F 0x00 0x07 0x03 0x10
+
+command 0x29 # display on
+
+```
