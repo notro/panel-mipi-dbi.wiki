@@ -39,4 +39,23 @@ fbtft vs. DRM
 
 - DRM supports rendering on a GPU and scanout on the display (PRIME).
 
-DRM has [fbdev emulation](https://elixir.bootlin.com/linux/latest/C/ident/drm_fbdev_generic_setup) support which makes it behave like the fbtft drivers.
+
+fbdev
+-----
+
+DRM has [fbdev emulation](https://elixir.bootlin.com/linux/latest/C/ident/drm_fbdev_generic_setup) support which makes it behave much like the fbtft drivers.
+
+- An fbdev application has to enable the display (using IOCTL's) before it lights up, it's not enough to just write something to `/dev/fb<n>`. When it's first enabled it stays enabled.
+
+- If an application opens the DRM device (/sys/class/drm/card*) and then closes it, fbdev will be restored and the displays stays enabled (flickering during modeset).
+
+- `drm_kms_helper.fbdev_emulation=0` on the kernel cmdline will disable fbdev emulation for all DRM drivers.
+
+
+rpi-fbcp
+--------
+
+[rpi-fbcp](https://github.com/tasanakorn/rpi-fbcp) is used on the Raspberry Pi to continuously copy the firmware framebuffer to an fbdev device. This gives hardware accelerated rendering with scanout on another fbdev display than the firmware controlled fbdev/DRM device.
+
+rpi-fbcp does work with panel-mipi-dbi however the firmware framebuffer (DispmanX) is only available when using the `vc4-fkms-v3d` overlay and not when using `vc4-kms-v3d` which enables the Linux kernel drivers vc4 and v3d. The firmware framebuffer (fkms) will most likely be discontinued in some future Raspberry Pi OS release.
+
