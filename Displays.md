@@ -2,6 +2,151 @@ List of displays and their initialisations.
 
 Please keep the list sorted alphabetically.
 
+# Adafruit HX8257 PiTFT Plus TFT LCD Screen
+
+Product: https://www.adafruit.com/product/2441
+
+Commands (taken from https://github.com/adafruit/Adafruit_CircuitPython_HX8357/blob/main/adafruit_hx8357.py)
+```
+# Adafruit HX8257 PiTFT Plus TFT LCD Screen
+# width=480,height=320
+
+command 0x01  # _SWRESET and Delay 100ms
+delay 100
+
+command 0xB9 0xFF 0x83 0x57  # _SETC and delay 500ms
+delay 250
+delay 250
+
+command 0xB3 0x80 0x00 0x06 0x06  # _SETRGB 0x80 enables SDO pin (0x00 disables)
+command 0xB6 0x25  # _SETCOM -1.52V
+command 0xB0 0x68  # _SETOSC Normal mode 70Hz, Idle mode 55 Hz
+command 0xCC 0x05  # _SETPANEL BGR, Gate direction swapped
+command 0xB1 0x00 0x15 0x1C 0x1C 0x83 0xAA  # _SETPWR1 Not deep standby BT VSPR VSNR AP
+command 0xC0 0x50 0x50 0x01 0x3C 0x1E 0x08  # _SETSTBA OPON normal OPON idle STBA GEN
+command 0xB4 0x02 0x40 0x00 0x2A 0x2A 0x0D 0x78  # _SETCYC NW 0x02 RTN DIV DUM DUM GDON GDOFF
+
+# _SETGAMMA
+command 0xE0 0x02 0x0A 0x11 0x1d 0x23 0x35 0x41 0x4b 0x4b 0x42 0x3A 0x27 0x1B 0x08 0x09 0x03 0x02 0x0A 0x11 0x1d 0x23 0x35 0x41 0x4b 0x4b 0x42 0x3A 0x27 0x1B 0x08 0x09 0x03 0x00 0x01
+command 0x3A 0x55  # _COLMOD 16 bit
+
+# Command 36h sets the read order from frame memory to the display panel
+# Remember to swap width/height on 90/270 rotations
+command 0x36 0xA0 # rotation 0
+#command 0x36 0xC0 # rotation 90
+#command 0x36 0x60 # rotation 180
+#command 0x36 0x00 # rotation 270
+
+command 0x35 0x00  # _TEON TW off
+command 0x44 0x00 0x02  # _TEARLINE
+command 0x11 # _SLPOUT
+delay 150
+
+command 0x36 0xA0
+command 0x29 # _DISPON 
+delay 50
+``` 
+
+# Adafruit ILI9341 PiTFT TFT LCD Screen
+
+Products: 
+* https://www.adafruit.com/product/2298
+* https://www.adafruit.com/product/2616
+* https://www.adafruit.com/product/2423
+* https://www.adafruit.com/product/2455
+* https://www.adafruit.com/product/2315
+
+Commands (taken from https://github.com/adafruit/Adafruit_CircuitPython_ILI9341/blob/main/adafruit_ili9341.py)
+```
+# Adafruit ILI9341 PiTFT TFT LCD Screen
+# width=320,height=240
+
+command 0x01  # Software reset
+delay 128
+
+command 0xEF 0x03 0x80 0x02
+command 0xCF 0x00 0xC1 0x30
+command 0xED 0x64 0x03 0x12 0x81
+command 0xE8 0x85 0x00 0x78
+command 0xCB 0x39 0x2C 0x00 0x34 0x02
+command 0xF7 0x20
+command 0xEA 0x00 0x00
+command 0xc0 0x23  # Power control VRH[5:0]
+command 0xc1 0x10  # Power control SAP[2:0];BT[3:0]
+command 0xc5 0x3e 0x28  # VCM control
+command 0xc7 0x86  # VCM control2
+
+#define MADCTL_MY 0x80  ///< Bottom to top
+#define MADCTL_MX 0x40  ///< Right to left
+#define MADCTL_MV 0x20  ///< Reverse Mode
+#define MADCTL_ML 0x10  ///< LCD refresh Bottom to top
+#define MADCTL_RGB 0x00 ///< Red-Green-Blue pixel order
+#define MADCTL_BGR 0x08 ///< Blue-Green-Red pixel order
+#define MADCTL_MH 0x04  ///< LCD refresh right to left
+
+# Command 36h sets the read order from frame memory to the display panel
+# Remember to swap width/height on 90/270 rotations
+command 0x36 0x48 # rotation 0
+#command 0x36 0x28 # rotation 90
+#command 0x36 0x88 # rotation 180
+#command 0x36 0xE8 # rotation 270
+
+
+command 0x37 0x00  # Vertical scroll zero
+command 0x3a 0x55  # COLMOD: Pixel Format Set
+command 0xb1 0x00 0x18  # Frame Rate Control (In Normal Mode/Full Colors)
+command 0xb6 0x08 0x82 0x27  # Display Function Control
+command 0xF2 0x00  # 3Gamma Function Disable
+command 0x26 0x01  # Gamma curve selected
+
+# Set Gamma
+command 0xe0 0x0F 0x31 0x2B 0x0C 0x0E 0x08 0x4E 0xF1 0x37 0x07 0x10 0x03 0x0E 0x09 0x00  
+command 0xe1 0x00 0x0E 0x14 0x03 0x11 0x07 0x31 0xC1 0x48 0x08 0x0F 0x0C 0x31 0x36 0x0F
+command 0x11  # Exit Sleep
+delay 120
+command 0x29  # Display on
+delay 120
+```
+
+# Adafruit ST7789 MiniPiTFT LCD and TFT Bonnet
+
+Products: 
+* https://www.adafruit.com/product/4484
+* https://www.adafruit.com/product/4506
+
+Commands (https://github.com/adafruit/Adafruit_CircuitPython_ST7789/blob/main/adafruit_st7789.py)
+```
+# Adafruit ST7789 MiniPiTFT LCD and TFT Bonnet
+# width=240,height=240
+
+command 0x01  # _SWRESET and Delay 150ms
+delay 150
+
+command 0x11  # _SLPOUT and Delay 10ms
+delay 10
+
+command 0x3A 0x55  # _COLMOD and Delay 10ms
+delay 10
+
+command 0x36 0x08  # _MADCTL Botton->Top Refresh
+command 0x21  # _INVON Hack and Delay 10ms
+delay 10
+
+command 0x13  # _NORON and Delay 10ms
+delay 10
+
+# Command 36h sets the read order from frame memory to the display panel
+# Remember to swap width/height on 90/270 rotations
+command 0x36 0xA0 # rotation 0
+#command 0x36 0xC0 # rotation 90
+#command 0x36 0x60 # rotation 180
+#command 0x36 0x00 # rotation 270
+
+command 0x29  # _DISPON and Delay 500ms
+delay 250
+delay 250
+```
+
 # Sainsmart 1.8" TFT LCD Screen
 
 Product: https://www.sainsmart.com/products/1-8-tft-spi-lcd-screen-with-microsd-socket (Discontinued)
