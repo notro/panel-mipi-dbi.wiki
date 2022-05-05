@@ -37,7 +37,7 @@ fbtft vs. DRM
 
 - DRM supports double-buffering/page-flips.
 
-- DRM supports rendering on a GPU and scanout on the display (PRIME).
+- DRM supports rendering on a GPU and scanout on the display (PRIME) (no need for rpi-fbcp).
 
 
 fbdev
