@@ -121,6 +121,18 @@ command 0x29
 
 ```
 
+# Controller reset
+
+When the display pipeline is [enabled](https://elixir.bootlin.com/linux/v5.18-rc1/C/ident/panel_mipi_dbi_enable) the driver first checks if the controller has display output turned on. If it is on nothing more is done.
+
+If display output can not be determined to be on the following happens:
+- If the reset gpio is specified, do a hardware reset.
+- Next send the SOFT reset command
+- If we did a hw reset wait ~10ms, else wait 120ms
+- Execute commands form the firmware file
+
+Ref: [mipi_dbi_poweron_conditional_reset()](https://elixir.bootlin.com/linux/v5.18-rc1/C/ident/mipi_dbi_poweron_conditional_reset)
+
 # History
 
 - [Simplify the use of SPI displays now that fbtft_device is gone](https://github.com/raspberrypi/linux/issues/4659)
