@@ -31,11 +31,11 @@ command 0xE0 0x02 0x0A 0x11 0x1d 0x23 0x35 0x41 0x4b 0x4b 0x42 0x3A 0x27 0x1B 0x
 command 0x3A 0x55  # _COLMOD 16 bit
 
 # Command 36h sets the read order from frame memory to the display panel
-# Remember to swap width/height on 90/270 rotations
-command 0x36 0xA0 # rotation 0
-#command 0x36 0xC0 # rotation 90
-#command 0x36 0x60 # rotation 180
-#command 0x36 0x00 # rotation 270
+# Remember to swap width/height on 0/180 rotations
+#command 0x36 0x00 # rotation 0
+command 0x36 0xA0 # rotation 90
+#command 0x36 0xC0 # rotation 180
+#command 0x36 0x60 # rotation 270
 
 command 0x35 0x00  # _TEON TW off
 command 0x44 0x00 0x02  # _TEARLINE
@@ -76,20 +76,12 @@ command 0xc1 0x10  # Power control SAP[2:0];BT[3:0]
 command 0xc5 0x3e 0x28  # VCM control
 command 0xc7 0x86  # VCM control2
 
-#define MADCTL_MY 0x80  ///< Bottom to top
-#define MADCTL_MX 0x40  ///< Right to left
-#define MADCTL_MV 0x20  ///< Reverse Mode
-#define MADCTL_ML 0x10  ///< LCD refresh Bottom to top
-#define MADCTL_RGB 0x00 ///< Red-Green-Blue pixel order
-#define MADCTL_BGR 0x08 ///< Blue-Green-Red pixel order
-#define MADCTL_MH 0x04  ///< LCD refresh right to left
-
 # Command 36h sets the read order from frame memory to the display panel
-# Remember to swap width/height on 90/270 rotations
-command 0x36 0x48 # rotation 0
-#command 0x36 0x28 # rotation 90
-#command 0x36 0x88 # rotation 180
-#command 0x36 0xE8 # rotation 270
+# Remember to swap width/height on 0/180 rotations
+#command 0x36 0x88 # rotation 0
+command 0x36 0xE8 # rotation 90
+#command 0x36 0x48 # rotation 180
+#command 0x36 0x28 # rotation 270
 
 
 command 0x37 0x00  # Vertical scroll zero
@@ -136,11 +128,11 @@ command 0x13  # _NORON and Delay 10ms
 delay 10
 
 # Command 36h sets the read order from frame memory to the display panel
-# Remember to swap width/height on 90/270 rotations
-command 0x36 0xA0 # rotation 0
-#command 0x36 0xC0 # rotation 90
-#command 0x36 0x60 # rotation 180
-#command 0x36 0x00 # rotation 270
+# Remember to swap width/height on 0/180 rotations
+#command 0x36 0x00 # rotation 0
+command 0x36 0xA0 # rotation 90
+#command 0x36 0xC0 # rotation 180
+#command 0x36 0x60 # rotation 270
 
 command 0x29  # _DISPON and Delay 500ms
 delay 250
