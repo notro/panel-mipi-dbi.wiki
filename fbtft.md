@@ -27,7 +27,7 @@ fbtft vs. DRM
 
 - fbtft has led-gpios for backlight on/off control, panel-mipi-dbi has a backlight DT property (so pwm is supported).
 
-- panel-mipi-dbi runs pixel data at spi-max-frequency and init commands at <=10MHz. This makes it possible to push the envelope without messing up the controller configuration due to command transmission errors.
+- panel-mipi-dbi runs pixel data at spi-max-frequency and init commands at <=10MHz. This makes it possible to push the envelope without the risk of messing up the controller configuration due to command transmission errors.
 
 - panel-mipi-dbi supports panels placed at an offset in controller RAM - fbtft can only do this with hardcoded offsets in the driver.
 
