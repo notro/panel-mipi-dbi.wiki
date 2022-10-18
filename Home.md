@@ -132,14 +132,3 @@ If display output can not be determined to be on the following happens:
 - Execute commands form the firmware file
 
 Ref: [mipi_dbi_poweron_conditional_reset()](https://elixir.bootlin.com/linux/v5.18-rc1/C/ident/mipi_dbi_poweron_conditional_reset)
-
-# History
-
-- [Simplify the use of SPI displays now that fbtft_device is gone](https://github.com/raspberrypi/linux/issues/4659)
-- [Re: [PATCH 0/6] drm/tiny/st7735r: Match up with staging/fbtft driver](https://lore.kernel.org/dri-devel/20211129093946.xhp22mvdut3m67sc@houat/)
-- [[PATCH 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220123172520.48741-1-noralf@tronnes.org/T/)
-- [[PATCH v2 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220125175700.37408-1-noralf@tronnes.org/T/)
-- [[PATCH v3 0/3] drm/panel: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220211130434.20732-1-noralf@tronnes.org/T/)
-- [[PATCH v4 0/3] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220218151110.11316-1-noralf@tronnes.org/T/)
-- [[PATCH v5 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220224152708.14459-1-noralf@tronnes.org/T/)
-- [[PATCH v6 0/5] drm/tiny: Add MIPI DBI compatible SPI driver](https://lore.kernel.org/dri-devel/20220227124713.39766-1-noralf@tronnes.org/T/)
