@@ -1,10 +1,8 @@
 The panel-mipi-dbi Linux display driver works with all displays that have a MIPI DBI compatible controller and use the SPI interface.
 
-- Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
-- Kconfig: DRM_PANEL_MIPI_DBI
-- Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
-
-It will be available in Linux 5.18.
+- Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://elixir.bootlin.com/linux/latest/source/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
+- Kconfig: [DRM_PANEL_MIPI_DBI](https://elixir.bootlin.com/linux/latest/A/ident/CONFIG_DRM_PANEL_MIPI_DBI)
+- Driver: [drivers/gpu/drm/tiny/panel-mipi-dbi.c](https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/tiny/panel-mipi-dbi.c)
 
 Displays with MIPI DBI compaptible controllers can be recognised in their use of MIPI DCS commands.
 
@@ -22,24 +20,6 @@ Here's a few common commands:
 0x2C - Set memory start
 
 ```
-
-# Raspberry Pi
-
-The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/pull/4954) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
-
-The sainsmart18 DT example below can be replaced using that overlay like this:
-```
-dtoverlay=mipi-dbi-spi,spi0-0,speed=40000000
-dtparam=width=160,height=128,width-mm=35,height-mm=28
-dtparam=reset-gpio=25,dc-gpio=24
-dtparam=write-only
-
-```
-
-The default firmware file for the initialisation commands is ```/lib/firmware/panel.bin```.
-
-If you don't get the expected frames per second: [Pi4 SPI clock running at half speed or is mainline at double speed?](https://github.com/raspberrypi/linux/issues/4929)
-
 
 # Example configuration for a Sainsmart 1.8 display:
 
@@ -132,3 +112,20 @@ If display output can not be determined to be on the following happens:
 - Execute commands form the firmware file
 
 Ref: [mipi_dbi_poweron_conditional_reset()](https://elixir.bootlin.com/linux/v5.18-rc1/C/ident/mipi_dbi_poweron_conditional_reset)
+
+# Raspberry Pi
+
+The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/pull/4954) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
+
+The sainsmart18 DT example can be replaced using that overlay like this:
+```
+dtoverlay=mipi-dbi-spi,spi0-0,speed=40000000
+dtparam=width=160,height=128,width-mm=35,height-mm=28
+dtparam=reset-gpio=25,dc-gpio=24
+dtparam=write-only
+
+```
+
+The default firmware file for the initialisation commands is ```/lib/firmware/panel.bin```.
+
+If you don't get the expected frames per second: [Pi4 SPI clock running at half speed or is mainline at double speed?](https://github.com/raspberrypi/linux/issues/4929)
