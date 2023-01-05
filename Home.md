@@ -117,7 +117,7 @@ Ref: [mipi_dbi_poweron_conditional_reset()](https://elixir.bootlin.com/linux/v5.
 
 The driver has been backported to [rpi-5.15.y](https://github.com/raspberrypi/linux/pull/4954) with an accompanying [Device Tree overlay](https://github.com/raspberrypi/linux/blob/rpi-5.15.y/arch/arm/boot/dts/overlays/mipi-dbi-spi-overlay.dts).
 
-The sainsmart18 DT example can be replaced using that overlay like this:
+The sainsmart18 DT example can be replaced using this overlay:
 ```
 dtoverlay=mipi-dbi-spi,spi0-0,speed=40000000
 dtparam=width=160,height=128,width-mm=35,height-mm=28
@@ -125,7 +125,18 @@ dtparam=reset-gpio=25,dc-gpio=24
 dtparam=write-only
 
 ```
+The default firmware file for the initialisation commands will be ```/lib/firmware/panel.bin```.
 
-The default firmware file for the initialisation commands is ```/lib/firmware/panel.bin```.
+In the case of multiple displays with differing configs, the compatible can be set like this example shows (notice the NUL separator):
+```
+dtoverlay=mipi-dbi-spi,spi0-0,speed=70000000
+dtparam=compatible=rpi-display\0panel-mipi-dbi-spi
+dtparam=width=320,height=240,width-mm=58,height-mm=43
+dtparam=reset-gpio=23,dc-gpio=24
+dtparam=backlight-gpio=18
+dtparam=backlight-pwm
+
+```
+The firmware file will now be ```/lib/firmware/rpi-display.bin```.
 
 If you don't get the expected frames per second: [Pi4 SPI clock running at half speed or is mainline at double speed?](https://github.com/raspberrypi/linux/issues/4929)
