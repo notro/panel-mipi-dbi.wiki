@@ -1,4 +1,4 @@
-The panel-mipi-dbi Linux display driver works with all displays that have a MIPI DBI compatible controller and use the SPI interface.
+The panel-mipi-dbi Linux display driver works with all displays that have a MIPI DBI compatible controller, use the SPI interface and supports RGB565.
 
 - Device Tree binding: [display/panel/panel-mipi-dbi-spi.yaml](https://elixir.bootlin.com/linux/latest/source/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml)
 - Kconfig: [DRM_PANEL_MIPI_DBI](https://elixir.bootlin.com/linux/latest/A/ident/CONFIG_DRM_PANEL_MIPI_DBI)
