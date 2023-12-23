@@ -140,3 +140,10 @@ dtparam=backlight-pwm
 The firmware file will now be ```/lib/firmware/rpi-display.bin```.
 
 If you don't get the expected frames per second: [Pi4 SPI clock running at half speed or is mainline at double speed?](https://github.com/raspberrypi/linux/issues/4929)
+
+# Barebox
+
+The driver has been [ported](https://lore.pengutronix.de/barebox/20230330124643.3562397-4-p.zabel@pengutronix.de/) to Barebox.
+
+- [drivers/video/panel-mipi-dbi.c](https://elixir.bootlin.com/barebox/latest/source/drivers/video/panel-mipi-dbi.c)
+- [commands/mipi_dbi.c](https://elixir.bootlin.com/barebox/latest/source/commands/mipi_dbi.c)
