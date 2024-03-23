@@ -122,7 +122,7 @@ a8: 00
 SPI trace
 ---------
 
-Event tracing can be used see what's been written to the controller:
+Event tracing can be used to see what's been written to the controller:
 ```
 $ sudo apt install trace-cmd
 
