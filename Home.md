@@ -101,6 +101,26 @@ command 0x29
 
 ```
 
+# RGB666
+
+Some controllers like ILI9486 and ILI9488 do not support RGB565 on the SPI interface.  
+Linux v6.11 [will have support for RGB666](https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/aa61186951cc1fd302e7d2d180061a8d568dff90).
+
+The pixel format is set using the `format` property supporting the following formats:
+- r5g6b5, RGB565
+- b6x2g6x2r6x2, BGR666
+
+Example:
+```
+    format = "b6x2g6x2r6x2";
+```
+
+RGB/BGR order can be controlled using the MIPI DCS command *set_address_mode* (36h).
+
+The downside of using RGB666 is that the pixels are sent using 3 bytes instead of 2 as with RGB565. This means a ~30% drop in framerate.
+
+Ref. [Device Tree binding](https://gitlab.freedesktop.org/drm/misc/kernel/-/blob/drm-misc-next/Documentation/devicetree/bindings/display/panel/panel-mipi-dbi-spi.yaml?ref_type=heads)
+
 # Controller reset
 
 When the display pipeline is [enabled](https://elixir.bootlin.com/linux/v5.18-rc1/C/ident/panel_mipi_dbi_enable) the driver first checks if the controller has display output turned on. If it is on nothing more is done.
