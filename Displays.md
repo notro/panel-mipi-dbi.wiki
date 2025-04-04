@@ -139,6 +139,49 @@ delay 250
 delay 250
 ```
 
+# Pimoroni Display Hat Mini
+
+Product: https://thepihut.com/products/display-hat-mini
+
+Commands (tested on Raspbian Bookworm 64bit on RPi 4B, based on Pimoroni [fbcp-ili9341](https://github.com/pimoroni/fbcp-ili9341/tree/feature/pimoroni-display-hat-mini) fork).
+
+```
+command 0x11 # exit sleep mode
+delay 120
+
+command 0x26 0x04 # gamma curve 3 select
+command 0x3A 0x05 # pixel format RGB565
+delay 20
+
+command 0x36 0xA0 # address mode (madctl) row/col exchange, row address swap
+delay 10
+
+command 0xBA 0x04 # enable gamma
+command 0x21      # invert colours
+command 0x13      # NORON partial off
+delay 10
+
+command 0xB1 0x06 0x01 0x01 # Frame rate control, ~100Hz
+command 0x29 # display on
+
+
+```
+
+DTOverlay commands used in `/boot/firmware/config.txt`:
+
+```
+dtoverlay=mipi-dbi-spi,spi0-1,speed=40000000
+dtparam=compatible=pimoronidisphatmini\0panel-mipi-dbi-spi
+dtparam=width=320,height=240,width-mm=41,height-mm=31
+dtparam=write-only,cpha,cpol
+dtparam=dc-gpio=9
+dtparam=backlight-gpio=13
+# optional: dtparam=backlight-pwm
+
+```
+
+
+
 # Sainsmart 1.8" TFT LCD Screen
 
 Product: https://www.sainsmart.com/products/1-8-tft-spi-lcd-screen-with-microsd-socket (Discontinued)
